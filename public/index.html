@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="shortcut icon" href="./images.png" type="./images.png">
+  <title>Profile Builder</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="navbar-container">
+      <div class="navbar-brand">
+        <i class="fas fa-user-circle logo-icon"></i>
+        <span class="logo-text">ProfileBuilder</span>
+      </div>
+      <div class="navbar-links" id="navbarLinks">
+        <a href="#" id="navHome" class="nav-link active"><i class="fas fa-home"></i> Home</a>
+        <a href="#" id="navDashboard" class="nav-link hidden"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+        <a href="#" id="navSignIn" class="nav-link"><i class="fas fa-sign-in-alt"></i> Sign In</a>
+        <a href="#" id="navSignUp" class="nav-link"><i class="fas fa-user-plus"></i> Sign Up</a>
+        <a href="#" id="navProfile" class="nav-link hidden"><i class="fas fa-user"></i> Profile</a>
+        <a href="#" id="navSignOut" class="nav-link hidden"><i class="fas fa-sign-out-alt"></i> Sign Out</a>
+      </div>
+      <div class="navbar-toggle" id="navbarToggle">
+        <i class="fas fa-bars"></i>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content Container -->
+  <div class="container">
+    <!-- Home Page (Default) -->
+    <section id="homePage" class="page active-page">
+      <header class="hero">
+        <h1>Build Your Professional Profile</h1>
+        <p>Create and manage your professional profile in one place</p>
+        <div class="hero-buttons">
+          <button id="heroSignIn" class="btn-primary">Sign In</button>
+          <button id="heroSignUp" class="btn-secondary">Sign Up</button>
+        </div>
+      </header>
+    </section>
+
+    <!-- Auth Pages -->
+    <section id="authPage" class="page">
+      <div class="auth-forms">
+        <div id="signinForm" class="auth-form active-auth-form">
+          <h2>Sign In</h2>
+          <form id="signinFormElement">
+            <div class="form-group">
+              <label for="signinUsername">Username</label>
+              <input type="text" id="signinUsername" required>
+            </div>
+            <div class="form-group">
+              <label for="signinPassword">Password</label>
+              <input type="password" id="signinPassword" required>
+            </div>
+            <button type="submit" class="btn-primary">Sign In</button>
+            <p>Don't have an account? <a href="#" class="auth-switch" data-form="signup">Sign up</a></p>
+          </form>
+        </div>
+
+        <div id="signupForm" class="auth-form">
+          <h2>Sign Up</h2>
+          <form id="signupFormElement">
+            <div class="form-group">
+              <label for="signupUsername">Username</label>
+              <input type="text" id="signupUsername" required>
+            </div>
+            <div class="form-group">
+              <label for="signupEmail">Email</label>
+              <input type="email" id="signupEmail" required>
+            </div>
+            <div class="form-group">
+              <label for="signupPassword">Password</label>
+              <input type="password" id="signupPassword" required>
+            </div>
+            <button type="submit" class="btn-primary">Sign Up</button>
+            <p>Already have an account? <a href="#" class="auth-switch" data-form="signin">Sign in</a></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dashboard Page -->
+    <section id="dashboardPage" class="page">
+      <div class="dashboard-header">
+        <h2>Welcome, <span id="dashboardUsername"></span></h2>
+        <p>Manage your professional profiles</p>
+      </div>
+      <div class="dashboard-actions">
+        <button id="createProfileBtn" class="btn-primary">
+          <i class="fas fa-plus"></i> Create New Profile
+        </button>
+      </div>
+      <div class="profiles-list">
+        <h3>Your Profiles</h3>
+        <div id="profilesContainer"></div>
+      </div>
+    </section>
+
+    <!-- Profile Form Page -->
+    <section id="profileFormPage" class="page">
+      <div class="profile-form-container">
+        <h2 id="profileFormTitle">Create Profile</h2>
+        <form id="profileForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="firstName">First Name</label>
+              <input type="text" id="firstName" required>
+            </div>
+            <div class="form-group">
+              <label for="lastName">Last Name</label>
+              <input type="text" id="lastName" required>
+            </div>
+          </div>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" required>
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone</label>
+              <input type="tel" id="phone">
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label for="address">Address</label>
+            <textarea id="address" rows="3"></textarea>
+          </div>
+
+          <div class="form-section">
+            <div class="section-header">
+              <h3>Education</h3>
+              <button type="button" class="btn-secondary btn-sm" onclick="addEducation()">
+                <i class="fas fa-plus"></i> Add Education
+              </button>
+            </div>
+            <div id="educationFields">
+              <div class="education-entry">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label>Institution</label>
+                    <input type="text" class="institution" required>
+                  </div>
+                  <div class="form-group">
+                    <label>Degree</label>
+                    <input type="text" class="degree" required>
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label>Field of Study</label>
+                    <input type="text" class="fieldOfStudy" required>
+                  </div>
+                  <div class="form-group">
+                    <label>Start Year</label>
+                    <input type="number" class="startYear" required>
+                  </div>
+                  <div class="form-group">
+                    <label>End Year</label>
+                    <input type="number" class="endYear">
+                  </div>
+                </div>
+                <button type="button" class="btn-danger btn-sm" onclick="removeEducation(this)">
+                  <i class="fas fa-trash"></i> Remove
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <div class="section-header">
+              <h3>Experience</h3>
+              <button type="button" class="btn-secondary btn-sm" onclick="addExperience()">
+                <i class="fas fa-plus"></i> Add Experience
+              </button>
+            </div>
+            <div id="experienceFields">
+              <div class="experience-entry">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label>Company</label>
+                    <input type="text" class="company" required>
+                  </div>
+                  <div class="form-group">
+                    <label>Position</label>
+                    <input type="text" class="position" required>
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label>Start Date</label>
+                    <input type="date" class="startDate" required>
+                  </div>
+                  <div class="form-group">
+                    <label>End Date</label>
+                    <input type="date" class="endDate">
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label>Description</label>
+                  <textarea class="description" rows="2"></textarea>
+                </div>
+                <button type="button" class="btn-danger btn-sm" onclick="removeExperience(this)">
+                  <i class="fas fa-trash"></i> Remove
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <div class="section-header">
+              <h3>Skills</h3>
+              <button type="button" class="btn-secondary btn-sm" onclick="addSkill()">
+                <i class="fas fa-plus"></i> Add Skill
+              </button>
+            </div>
+            <div id="skillsFields">
+              <div class="skill-entry">
+                <input type="text" class="skill" placeholder="Enter a skill">
+                <button type="button" class="btn-danger btn-sm" onclick="removeSkill(this)">
+                  <i class="fas fa-trash"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn-primary">
+              <i class="fas fa-save"></i> Save Profile
+            </button>
+            <button type="button" class="btn-secondary" onclick="resetForm()">
+              <i class="fas fa-undo"></i> Reset
+            </button>
+            <button type="button" class="btn-secondary" onclick="navigateTo('dashboard')">
+              <i class="fas fa-arrow-left"></i> Back to Dashboard
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Profile View Page -->
+    <section id="profileViewPage" class="page">
+      <div class="profile-view-container">
+        <h2>Profile Details</h2>
+        <div id="profileDetails"></div>
+        <div class="form-actions">
+          <button class="btn-primary" onclick="navigateTo('profileForm')">
+            <i class="fas fa-edit"></i> Edit Profile
+          </button>
+          <button class="btn-secondary" onclick="navigateTo('dashboard')">
+            <i class="fas fa-arrow-left"></i> Back to Dashboard
+          </button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
